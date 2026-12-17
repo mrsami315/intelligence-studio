@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1b">
+<title>INTELLIGENCE STUDIO | Explore AI</title>
+<style>
+:root{--bg:#080d1b;--panel:#111a2d;--line:#263653;--cyan:#56e5ef;--purple:#a78bfa;--text:#eef4ff;--muted:#9aabc4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 80% 0%,#17254a 0,transparent 40%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 7%;border-bottom:1px solid #ffffff14;position:sticky;top:0;background:#080d1beF;backdrop-filter:blur(16px);z-index:5}
+.logo{font-weight:900;letter-spacing:2px;font-size:18px}.logo span{color:var(--cyan)}
+nav a{color:var(--muted);text-decoration:none;margin-left:22px;font-size:13px}
+nav a:hover{color:var(--cyan)}
+.hero{padding:95px 8% 75px;max-width:1200px;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}
+.tag{display:inline-block;border:1px solid #56e5ef55;color:var(--cyan);padding:8px 13px;border-radius:30px;font-size:11px;letter-spacing:2px}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.04;margin:22px 0;letter-spacing:-3px}
+h1 span{background:linear-gradient(90deg,var(--cyan),var(--purple));color:transparent;background-clip:text}
+.hero p{color:var(--muted);line-height:1.8;max-width:570px}
+.btn{display:inline-block;padding:13px 20px;border-radius:10px;background:linear-gradient(100deg,#42dce8,#a78bfa);color:#07101c;text-decoration:none;font-weight:800;margin:14px 8px 0 0;border:0;cursor:pointer}
+.btn.secondary{background:#17243b;color:var(--text);border:1px solid var(--line)}
+.orbit{height:300px;display:grid;place-items:center;position:relative}
+.core{width:145px;height:145px;border-radius:50%;display:grid;place-items:center;font-size:55px;background:radial-gradient(circle,#244b70,#10192e 70%);box-shadow:0 0 65px #56e5ef55;border:1px solid #56e5ef88}
+.ring{position:absolute;width:245px;height:245px;border:1px solid #56e5ef55;border-radius:50%;animation:spin 18s linear infinite}
+.ring:before,.ring:after{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:var(--cyan);box-shadow:0 0 20px var(--cyan)}
+.ring:before{top:25px;left:30px}.ring:after{bottom:20px;right:25px;background:var(--purple)}
+@keyframes spin{to{transform:rotate(360deg)}}
+section{padding:65px 8%;max-width:1250px;margin:auto}
+.heading{text-align:center;margin-bottom:35px}
+.heading small{color:var(--cyan);letter-spacing:3px}
+.heading h2{font-size:34px;margin:12px 0}
+.heading p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{background:linear-gradient(145deg,#14213a,#0e1729);border:1px solid var(--line);border-radius:17px;padding:23px;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:#56e5ef99;box-shadow:0 15px 35px #0005}
+.icon{font-size:29px}.card h3{margin:15px 0 8px}.card p{color:var(--muted);font-size:13px;line-height:1.7}
+.card button{background:transparent;border:1px solid #56e5ef77;color:var(--cyan);padding:9px 13px;border-radius:8px;cursor:pointer;margin-top:8px}
+.lab{background:#101a2d;border:1px solid var(--line);border-radius:20px;padding:28px;max-width:800px;margin:auto}
+.lab h3{margin-top:0}.lab p{color:var(--muted);line-height:1.7}
+input{width:100%;padding:14px;background:#080f20;border:1px solid var(--line);border-radius:9px;color:white;margin:10px 0}
+#result{margin-top:16px;padding:15px;border-radius:10px;background:#17243b;color:var(--cyan);min-height:50px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:35px}
+.stat{text-align:center;padding:22px;border:1px solid var(--line);border-radius:14px;background:#111a2d}
+.stat strong{display:block;color:var(--cyan);font-size:27px}.stat span{color:var(--muted);font-size:12px}
+footer{text-align:center;padding:35px 15px;border-top:1px solid #ffffff15;color:var(--muted);font-size:12px}
+@media(max-width:750px){.hero{grid-template-columns:1fr;padding-top:65px}.orbit{height:220px}.ring{width:190px;height:190px}.core{width:115px;height:115px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}nav{padding:16px 5%}nav a{margin-left:10px;font-size:11px}h1{letter-spacing:-2px}section{padding:50px 6%}}
+</style>
+</head>
+<body>
+<nav>
+<div class="logo">INTELLIGENCE<span>.</span>STUDIO</div>
+<div><a href="#explore">Explore</a><a href="#lab">AI Lab</a><a href="#about">About</a></div>
+</nav>
+
+<header class="hero">
+<div>
+<div class="tag">✦ THE INTERACTIVE AI EXPERIENCE</div>
+<h1>Explore the<br><span>Intelligence</span><br>of Tomorrow.</h1>
+<p>Discover the science behind Artificial Intelligence. Explore intelligent systems, understand machine learning, and experiment with interactive AI concepts in one learning space.</p>
+<a class="btn" href="#explore">Explore Modules ↗</a>
+<a class="btn secondary" href="#lab">Try AI Lab</a>
+</div>
+<div class="orbit"><div class="ring"></div><div class="core">✧</div></div>
+</header>
+
+<section id="explore">
+<div class="heading"><small>LEARN • EXPLORE • EXPERIMENT</small><h2>Explore AI Universe</h2><p>Discover the building blocks of intelligent technology.</p></div>
+<div class="grid">
+<div class="card"><div class="icon">🧠</div><h3>AI Foundations</h3><p>Understand Artificial Intelligence, intelligent agents, PEAS representation and real-world applications.</p><button onclick="learn('AI Foundations','Artificial Intelligence enables machines to perform tasks that normally require human intelligence, such as learning, reasoning and problem solving.')">Explore Module ↗</button></div>
+<div class="card"><div class="icon">🌐</div><h3>Machine Learning</h3><p>Explore supervised, unsupervised and reinforcement learning with practical examples.</p><button onclick="learn('Machine Learning','Machine Learning allows systems to learn patterns from data. Its major types include supervised, unsupervised and reinforcement learning.')">Explore Module ↗</button></div>
+<div class="card"><div class="icon">🔎</div><h3>Search Algorithms</h3><p>Discover how intelligent systems search through possible states to find solutions.</p><button onclick="learn('Search Algorithms','Search algorithms explore possible states. Breadth First Search explores level by level, while Depth First Search explores a path deeply before backtracking.')">Explore Module ↗</button></div>
+<div class="card"><div class="icon">📊</div><h3>Neural Networks</h3><p>Learn how artificial neurons process information and recognize complex patterns.</p><button onclick="learn('Neural Networks','Neural networks are computing models inspired by connected neurons. They use layers of artificial neurons to learn patterns from examples.')">Explore Module ↗</button></div>
+<div class="card"><div class="icon">🎯</div><h3>Computer Vision</h3><p>Explore how computers interpret images, objects, patterns and visual information.</p><button onclick="learn('Computer Vision','Computer Vision is a field of AI that enables computers to interpret visual information from images and videos.')">Explore Module ↗</button></div>
+<div class="card"><div class="icon">💬</div><h3>Natural Language</h3><p>Discover how machines understand, process and generate human language.</p><button onclick="learn('Natural Language Processing','NLP helps computers work with human language. Applications include translation, text classification, summarization and chatbots.')">Explore Module ↗</button></div>
+<div class="card"><div class="icon">⚖️</div><h3>Ethical AI</h3><p>Understand fairness, transparency, privacy and responsible AI development.</p><button onclick="learn('Ethical AI','Responsible AI considers fairness, transparency, accountability, privacy and the impact of automated decisions on people.')">Explore Module ↗</button></div>
+<div class="card"><div class="icon">🎲</div><h3>Probability & AI</h3><p>Explore uncertainty, probability, Bayesian reasoning and intelligent decisions.</p><button onclick="learn('Probability & AI','Probability helps AI systems reason under uncertainty. Bayesian reasoning updates beliefs when new evidence becomes available.')">Explore Module ↗</button></div>
+<div class="card"><div class="icon">🤖</div><h3>Robotics</h3><p>Discover intelligent machines that sense, plan and interact with the physical world.</p><button onclick="learn('Robotics','Robotics combines sensing, planning, control and mechanical systems to build machines that interact with their environment.')">Explore Module ↗</button></div>
+</div>
+</section>
+
+<section id="lab">
+<div class="heading"><small>INTERACTIVE EXPERIMENT</small><h2>Mini AI Learning Lab</h2><p>Try a simple text analysis experiment.</p></div>
+<div class="lab">
+<h3>✨ Smart Text Analyzer</h3>
+<p>Enter a sentence and explore a basic word-count and character-count analysis. This is a learning demonstration, not a full AI model.</p>
+<input id="userText" type="text" placeholder="Type something about Artificial Intelligence...">
+<button class="btn" onclick="analyze()">Analyze Text →</button>
+<div id="result">Your analysis will appear here.</div>
+</div>
+<div class="stats">
+<div class="stat"><strong>09</strong><span>Learning Modules</span></div>
+<div class="stat"><strong>01</strong><span>Interactive Lab</span></div>
+<div class="stat"><strong>∞</strong><span>Ideas to Explore</span></div>
+</div>
+</section>
+
+<section id="about">
+<div class="heading"><small>OUR VISION</small><h2>Intelligence Beyond Limits</h2>
+<p>Artificial Intelligence is more than technology. It is a way to understand problems, explore possibilities and create meaningful solutions. Learn the concepts, experiment with ideas and imagine what comes next.</p></div>
+</section>
+
+<footer>INTELLIGENCE STUDIO · An Interactive Artificial Intelligence Learning Experience<br><br>Think Deeper. Learn Smarter. Explore Further.</footer>
+
+<script>
+function learn(title,description){
+document.getElementById("result").innerHTML="<strong>"+title+"</strong><br><br>"+description;
+document.getElementById("lab").scrollIntoView({behavior:"smooth"});
+}
+function analyze(){
+const value=document.getElementById("userText").value.trim();
+const result=document.getElementById("result");
+if(!value){result.textContent="Please enter some text first.";return;}
+const words=value.split(/\s+/).length;
+const chars=value.length;
+const unique=new Set(value.toLowerCase().match(/\b[\w']+\b/g)||[]).size;
+result.innerHTML="<strong>Analysis Complete ✓</strong><br><br>Words: "+words+"<br>Characters: "+chars+"<br>Unique words: "+unique+"<br><br><small>Basic text statistics generated successfully.</small>";
+}
+</script>
+</body>
+</html>
+
